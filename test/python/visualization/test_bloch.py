@@ -68,6 +68,7 @@ class TestBlochDataAPI(QiskitTestCase):
     
     def test_set_label_convention_original(self):
         """set_label_convention updates axis labels."""
+        """original convention shows |0> on the +z axis and |1> on the -z axis"""
         b = Bloch()
         b.set_label_convention("original")
         self.assertEqual(b.xlabel[0], "$x$")
@@ -82,10 +83,20 @@ class TestBlochDataAPI(QiskitTestCase):
         self.assertEqual(b.xlabel[0], "$x$")
         self.assertEqual(b.ylabel[0], "$y$")
         self.assertEqual(b.zlabel[0], "$z$")
+    
+    def test_set_label_convention_sx_sy_sz(self):
+        """set_label_convention updates axis labels."""
+        """sx sy sz convention shows sx on the +x axis, sy on the +y axis, and sz on the +z axis"""
+        b = Bloch()
+        b.set_label_convention("sx sy sz")
+        self.assertEqual(b.xlabel[0], "$s_x$")
+        self.assertEqual(b.ylabel[0], "$s_y$")
+        self.assertEqual(b.zlabel[0], "$s_z$")
 
     def test_set_label_convention_invalid(self):
         """Invalid convention raises ValueError."""
         b = Bloch()
+        b.set_label_convention("sx sy zz")
         with self.assertRaises(ValueError) as ctx:
             b.set_label_convention("not_a_real_convention")
         self.assertIn("No such convention", str(ctx.exception))
